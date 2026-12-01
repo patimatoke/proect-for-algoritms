@@ -1,0 +1,16 @@
+target/
+build/
+out/
+*.class
+*.jar
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/db.json
+data/uploads/*
+!data/uploads/.gitkeep
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Unselected files/

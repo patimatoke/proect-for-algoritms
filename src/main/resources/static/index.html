@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtСфера Studio — Платформа для художников и заказов</title>
+  <link rel="stylesheet" href="/css/styles.css?v=2.0.3-sessioncookie" />
+</head>
+<body>
+  <!-- Адаптивная верхняя панель навигации -->
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="brand" data-nav="gallery">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path d="M16 4L27 10.5V21.5L16 28L5 21.5V10.5L16 4Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+              <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>ArtСфера</strong>
+            <small>Studio &amp; Escrow</small>
+          </span>
+        </button>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Меню навигации">
+          ☰ Меню
+        </button>
+      </div>
+
+      <nav class="main-nav" id="mainNav">
+        <button type="button" class="nav-link active" data-nav="gallery">Галерея</button>
+        <button type="button" class="nav-link" data-nav="artists">Художники</button>
+        <button type="button" class="nav-link nav-accent-pill" data-nav="publish">
+          <span>✦</span> Выложить рисунок
+        </button>
+        <button type="button" class="nav-link" data-nav="messages">
+          Сообщения <span class="badge hidden" id="navUnreadBadge">0</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="orders">Заказы и оплата</button>
+      </nav>
+
+      <div class="user-controls" id="userControls">
+        <!-- Заполняется динамически -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная рабочая область страниц -->
+  <main id="appRoot" class="app-main"></main>
+
+  <!-- Модальное окно детального просмотра рисунка -->
+  <div id="artworkModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card modal-artwork" id="artworkModalContent"></div>
+  </div>
+
+  <!-- Полноэкранный зум рисунка -->
+  <div id="zoomOverlay" class="zoom-overlay hidden no-print">
+    <button type="button" class="zoom-close" id="zoomCloseBtn" title="Закрыть">✕</button>
+    <img id="zoomImage" src="" alt="Просмотр в полном размере" />
+  </div>
+
+  <!-- Модальное окно заказа / отзыва -->
+  <div id="commissionModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card modal-medium" id="commissionModalContent"></div>
+  </div>
+
+  <!-- Всплывающие уведомления -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong>ArtСфера Studio</strong> — Креативная платформа для художников, иллюстраторов и заказчиков.
+        <div class="footer-sub" id="footerDbInfo">Java 21 • Реляционная БД SQLite • Подтверждение почты • Безопасная сделка (Эскроу)</div>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-nav="gallery">Галерея</button>
+        <button type="button" class="link-btn" data-nav="artists">Художники</button>
+        <button type="button" class="link-btn" data-nav="publish">Опубликовать работу</button>
+        <button type="button" class="link-btn" data-nav="auth">Вход и регистрация</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js?v=2.0.3-sessioncookie"></script>
+</body>
+</html>
