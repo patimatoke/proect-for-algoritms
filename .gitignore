@@ -10,6 +10,7 @@ data/db.json
 data/uploads/*
 !data/uploads/.gitkeep
 .env
+/persistent-data/
 .idea/
 *.iml
 .vscode/

@@ -13,9 +13,31 @@ services:
       ARTSFERA_ENV: production
       ARTSFERA_DATA_DIR: /data
       ARTSFERA_STATIC_DIR: /app/static
-    ports:
-      - "${PORT:-8080}:8080"
+    expose:
+      - "8080"
     volumes:
       - ./persistent-data:/data
     init: true
     stop_grace_period: 20s
+
+  https-proxy:
+    image: caddy:2-alpine
+    container_name: artsfera-https
+    restart: unless-stopped
+    depends_on:
+      - artsfera
+    environment:
+      ARTSFERA_DOMAIN: ${ARTSFERA_DOMAIN:?Set ARTSFERA_DOMAIN in .env to a DNS name pointing at this server}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    init: true
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -30,6 +30,12 @@ public final class EmailCodeService {
             String username = env.getOrDefault("SMTP_USERNAME", "");
             String password = env.getOrDefault("SMTP_PASSWORD", "");
             String from = env.getOrDefault("SMTP_FROM", username.isBlank() ? "noreply@artsfera.ru" : username);
+            if (production && !implicitTls && !startTls) {
+                throw new IllegalStateException("В production SMTP должен использовать TLS (STARTTLS или SMTP_SSL)");
+            }
+            if (production && (username.isBlank() || password.isBlank())) {
+                throw new IllegalStateException("В production SMTP_USERNAME и SMTP_PASSWORD обязательны");
+            }
             try {
                 SmtpMailSender.sendVerification(host, port, implicitTls, startTls,
                         username, password, from, recipientEmail, recipientName, code);
