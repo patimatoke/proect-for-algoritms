@@ -21,8 +21,10 @@ public class Application {
     public static void main(String[] args) throws IOException {
         int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
         Path rootDir = Path.of("").toAbsolutePath().normalize();
-        Path dataDir = rootDir.resolve("data");
-        Path staticDir = rootDir.resolve("src/main/resources/static");
+        Path dataDir = Path.of(System.getenv().getOrDefault("ARTSFERA_DATA_DIR", rootDir.resolve("data").toString()))
+                .toAbsolutePath().normalize();
+        Path staticDir = Path.of(System.getenv().getOrDefault("ARTSFERA_STATIC_DIR",
+                rootDir.resolve("src/main/resources/static").toString())).toAbsolutePath().normalize();
 
         DataStore store = new DataStore(dataDir);
         ApiRouter apiRouter = new ApiRouter(store);

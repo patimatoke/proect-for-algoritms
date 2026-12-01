@@ -22,9 +22,20 @@ public final class SecurityCrypto {
     private static final int KEY_LENGTH_BITS = 256;
     private static final long TOKEN_TTL_MS = 7L * 24 * 60 * 60 * 1000; // 7 дней
     private static final SecureRandom RANDOM = new SecureRandom();
-    private static final byte[] HMAC_SECRET = System.getenv()
-            .getOrDefault("ARTSFERA_SECRET", "artsfera-java21-escrow-hmac-secret-key-2026")
-            .getBytes(StandardCharsets.UTF_8);
+    private static final byte[] HMAC_SECRET = loadHmacSecret();
+
+    private static byte[] loadHmacSecret() {
+        String configured = System.getenv("ARTSFERA_SECRET");
+        boolean production = "production".equalsIgnoreCase(System.getenv().getOrDefault("ARTSFERA_ENV", "development"));
+        if (production && (configured == null || configured.length() < 32
+                || configured.startsWith("REPLACE_WITH_"))) {
+            throw new IllegalStateException("В production задайте ARTSFERA_SECRET длиной не менее 32 символов");
+        }
+        if (configured == null || configured.isBlank()) {
+            configured = "artsfera-java21-escrow-hmac-secret-key-2026";
+        }
+        return configured.getBytes(StandardCharsets.UTF_8);
+    }
 
     private SecurityCrypto() {
     }

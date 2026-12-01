@@ -9,6 +9,7 @@ data/*.sqlite-shm
 data/db.json
 data/uploads/*
 !data/uploads/.gitkeep
+.env
 .idea/
 *.iml
 .vscode/

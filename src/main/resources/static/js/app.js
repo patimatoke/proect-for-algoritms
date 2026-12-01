@@ -85,6 +85,7 @@
   };
 
   const initialCached = SessionStore.load();
+  let deferredInstallPrompt = null;
 
   const state = {
     token: initialCached.token || "",
@@ -358,6 +359,11 @@
     } catch (_) {}
   }
 
+  function installButtonHtml() {
+    const standalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    return standalone ? "" : `<button type="button" class="btn btn-sm btn-outline" id="installAppBtn" title="Установить ArtСферу как приложение">⬇ Установить</button>`;
+  }
+
   function renderHeader() {
     const controls = document.getElementById("userControls");
     const badge = document.getElementById("navUnreadBadge");
@@ -384,15 +390,44 @@
           </span>
         </button>
         <button type="button" class="btn btn-sm btn-outline" id="logoutBtn">Выйти</button>
+        ${installButtonHtml()}
       `;
       document.getElementById("logoutBtn").addEventListener("click", logout);
     } else {
       controls.innerHTML = `
         <button type="button" class="btn btn-sm btn-outline" data-nav="auth">Войти</button>
         <button type="button" class="btn btn-sm btn-primary" data-nav="auth-register">Регистрация</button>
+        ${installButtonHtml()}
       `;
     }
   }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    toast("ArtСфера установлена как приложение", "success");
+    renderHeader();
+  });
+
+  document.addEventListener("click", async (event) => {
+    if (!event.target.closest("#installAppBtn")) return;
+    if (!window.isSecureContext) {
+      toast("Для установки приложения нужен защищённый адрес HTTPS", "error");
+      return;
+    }
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      renderHeader();
+    } else {
+      toast("Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».");
+    }
+  });
 
   // Мобильное меню
   document.getElementById("mobileMenuToggle").addEventListener("click", () => {
@@ -3022,6 +3057,11 @@
   window.addEventListener("hashchange", handleRoute);
 
   (async function init() {
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((err) => {
+        console.warn("ArtСфера: не удалось включить режим устанавливаемого приложения", err);
+      });
+    }
     await restoreSession();
     await handleRoute();
     refreshFooterDbBadge();

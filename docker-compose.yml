@@ -1,0 +1,21 @@
+services:
+  artsfera:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: artsfera:2.0.0
+    container_name: artsfera
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      ARTSFERA_ENV: production
+      ARTSFERA_DATA_DIR: /data
+      ARTSFERA_STATIC_DIR: /app/static
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - ./persistent-data:/data
+    init: true
+    stop_grace_period: 20s

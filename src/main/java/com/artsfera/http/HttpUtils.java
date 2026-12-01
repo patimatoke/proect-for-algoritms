@@ -155,6 +155,7 @@ public final class HttpUtils {
         if (lower.endsWith(".css")) return "text/css; charset=utf-8";
         if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "application/javascript; charset=utf-8";
         if (lower.endsWith(".json")) return "application/json; charset=utf-8";
+        if (lower.endsWith(".webmanifest")) return "application/manifest+json; charset=utf-8";
         if (lower.endsWith(".svg")) return "image/svg+xml";
         if (lower.endsWith(".png")) return "image/png";
         if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
